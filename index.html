@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yeme İçme Hizmetleri - Tek Sayfa</title>
+  <style>
+    :root{
+      --accent:#d35400;
+      --warm:#fff8f0;
+      --nav:#f1c40f;
+      --text:#333;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      background:var(--warm);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background:var(--accent);
+      color:white;
+      padding:28px 16px;
+      text-align:center;
+    }
+    header h1{margin:0;font-size:26px}
+    header p{margin:6px 0 0;font-size:14px;opacity:0.95}
+
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      padding:12px;
+      background:var(--nav);
+      flex-wrap:wrap;
+    }
+    nav button{
+      background:transparent;
+      border:2px solid rgba(0,0,0,0.06);
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .15s, box-shadow .15s;
+    }
+    nav button:hover{transform:translateY(-3px)}
+    nav button.active{
+      background:white;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
+    .container{
+      max-width:980px;
+      margin:26px auto;
+      padding:0 16px;
+    }
+
+    .panel{
+      display:none;
+      background:var(--card);
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      margin-bottom:22px;
+      border-left:6px solid var(--accent);
+    }
+    .panel.active{display:block}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-top:12px;
+    }
+    .card{
+      padding:12px;
+      border-radius:8px;
+      background:linear-gradient(180deg,#fff,#fff);
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    .card h4{margin:6px 0 8px}
+    img.responsive{width:100%;border-radius:8px;margin-top:10px}
+
+    footer{background:var(--nav);padding:12px;text-align:center;font-size:13px}
+
+    /* küçük ekranlarda daha rahat */
+    @media (max-width:520px){
+      header h1{font-size:20px}
+      nav{gap:6px}
+      nav button{padding:8px 10px;font-size:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ Yeme İçme Hizmetleri</h1>
+    <p>Servant, tabak, bardak, menaj ve kuver çeşitleri — tek sayfada</p>
+  </header>
+
+  <nav id="mainNav">
+    <button data-target="servis" class="active">Servis Araçları</button>
+    <button data-target="tabak">Tabak &amp; Bardaklar</button>
+    <button data-target="kuver">Kuver &amp; Menaj</button>
+    <button data-target="hakkinda">Hakkında</button>
+  </nav>
+
+  <div class="container">
+    <!-- Servis Araçları -->
+    <section id="servis" class="panel active" aria-labelledby="servis-title">
+      <h2 id="servis-title">🥄 Servis Araçları</h2>
+      <p>Servis araçları, servis sırasında kullanılan yardımcı ekipmanlardır. Aşağıda en çok bilinenler ve açıklamaları var.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Yan Servant</h4>
+          <p>Küçük, tekerlekli servis sehpası. Masaya ek tabak veya tepsi taşımak için kullanılır.</p>
+        </div>
+        <div class="card">
+          <h4>Orta Servant</h4>
+          <p>Salon ortasında kalan, servis için malzeme tutulan alan. Büyük servislerde yardımcı olur.</p>
+        </div>
+        <div class="card">
+          <h4>Konsol</h4>
+          <p>Kapaklı dolap şeklinde, servis malzemelerinin saklandığı ve düzenlendiği eşya.</p>
+        </div>
+        <div class="card">
+          <h4>Düşük Sehpa</h4>
+          <p>İçecek servisi veya küçük düzenlemeler için kullanılan alçak sehpa.</p>
+        </div>
+      </div>
+
+      <img class="responsive" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Restaurant_service_trolley.jpg" alt="Servis arabası örneği">
+    </section>
+
+    <!-- Tabak & Bardaklar -->
+    <section id="tabak" class="panel" aria-labelledby="tabak-title">
+      <h2 id="tabak-title">🍽️ Tabak &amp; Bardak Çeşitleri</h2>
+      <p>Her yemek türünün kendine uygun tabak ve bardakları vardır. Doğru seçim iyi sunum sağlar.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Servis Tabağı</h4>
+          <p>Ana yemeklerin sunulduğu büyük boy tabak.</p>
+        </div>
+        <div class="card">
+          <h4>Ara Sıcak Tabağı</h4>
+          <p>Ön yemek veya küçük porsiyonlar için kullanılan orta boy tabak.</p>
+        </div>
+        <div class="card">
+          <h4>Tatlı Tabağı</h4>
+          <p>Tatlı sunumları için küçük, şık tabaklar.</p>
+        </div>
+        <div class="card">
+          <h4>Çorba Kasesi</h4>
+          <p>Derin yapıda, kaşık ile kullanıma uygun tabak/kase.</p>
+        </div>
+        <div class="card">
+          <h4>Su Bardağı</h4>
+          <p>Masada her zaman bulunan; sağ tarafta yer alır.</p>
+        </div>
+        <div class="card">
+          <h4>Şarap Bardağı</h4>
+          <p>İnce ayaklı, gövdeli; şarap tipine göre şekli değişir.</p>
+        </div>
+        <div class="card">
+          <h4>Meşrubat Bardağı</h4>
+          <p>Soğuk ve gazlı içecekler için uzun ve geniş bardaklar.</p>
+        </div>
+      </div>
+
+      <img class="responsive" src="https://upload.wikimedia.org/wikipedia/commons/2/25/Table_setting_glasses.jpg" alt="Bardak düzeni örneği">
+    </section>
+
+    <!-- Kuver & Menaj -->
+    <section id="kuver" class="panel" aria-labelledby="kuver-title">
+      <h2 id="kuver-title">🍴 Kuver &amp; Menaj</h2>
+      <p>Kuver: Masa üzerinde tabak, çatal-bıçak, peçete ve bardakların düzenidir. Menaj: masada kullanılan tuzluk, biberlik, yağlık vb.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Kahvaltı Kuveri</h4>
+          <p>Küçük çatal-bıçak, çay bardağı ve ekmek tabağı içerir.</p>
+        </div>
+        <div class="card">
+          <h4>Öğle / Akşam Kuveri</h4>
+          <p>Ana yemek, su bardağı ve gerekli çatal-bıçak ile tamamlanır.</p>
+        </div>
+        <div class="card">
+          <h4>Balık Kuveri</h4>
+          <p>Balık için özel çatal / bıçak ve limonluk eklenir.</p>
+        </div>
+        <div class="card">
+          <h4>Menaj Takımı</h4>
+          <p>Tuzluk, biberlik, yağlık, sirkelik gibi tatlandırma ekipmanları.</p>
+        </div>
+      </div>
+
+      <img class="responsive" src="https://upload.wikimedia.org/wikipedia/commons/3/37/Table_setting.jpg" alt="Kuver örneği">
+    </section>
+
+    <!-- Hakkında -->
+    <section id="hakkinda" class="panel" aria-labelledby="hakkinda-title">
+      <h2 id="hakkinda-title">📚 Hakkında</h2>
+      <p>Bu site Yeme İçme Dersi projesi için hazırlanmıştır. Amaç konu özetlerini tek sayfada toplayıp görsel ve kısa açıklamalarla anlatmaktır.</p>
+      <p><strong>Hazırlayan:</strong> Yunus Emre Çıtak</p>
+      <p><strong>Yıl:</strong> 2025</p>
+    </section>
+
+  </div>
+
+  <footer>© 2025 | Yeme İçme Hizmetleri</footer>
+
+  <script>
+    // Menü butonları ve paneller arasında geçiş yapan basit, sağlam JS
+    (function(){
+      const nav = document.getElementById('mainNav');
+      const buttons = Array.from(nav.querySelectorAll('button[data-target]'));
+      const panels = Array.from(document.querySelectorAll('.panel'));
+
+      function showPanel(id, pushHash = true){
+        panels.forEach(p => p.classList.toggle('active', p.id === id));
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+        if(pushHash){
+          // hash değiştir ama tarayıcı otomatik atlama yapmasın; yine de url güncellensin
+          history.replaceState(null, '', '#'+id);
+        }
+        // küçük bir scroll animasyonu
+        const el = document.getElementById(id);
+        if(el){
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+
+      buttons.forEach(btn=>{
+        btn.addEventListener('click', ()=> showPanel(btn.dataset.target));
+      });
+
+      // Eğer sayfa #hash ile açıldıysa ilgili paneli göster
+      const initialHash = location.hash.replace('#','');
+      if(initialHash && panels.some(p=>p.id===initialHash)){
+        // biraz geciktir page load sonrası smooth scroll için
+        setTimeout(()=> showPanel(initialHash, false), 100);
+      } else {
+        // default servis paneli zaten aktif; düzenleyebilirsin
+        showPanel('servis', false);
+      }
+    })();
+  </script>
+</body>
+</html>
